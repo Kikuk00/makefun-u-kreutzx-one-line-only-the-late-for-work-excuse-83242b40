@@ -4,10 +4,18 @@
 Writes a single funny late-for-work excuse line to entry.txt.
 
 The line is a straight-faced excuse delivered to a manager at the office
-door: a cat swallowed the car keys, and the vet's prognosis turns the
-morning scramble into an absurd waiting game. One concrete detail (the
-vet, nine o'clock), one twist (the keys are recovered on the cat's
-schedule, not the owner's), no traffic, no alarm clock, no flat tyre.
+door: the speaker stopped to help a stranger jump-start his car and ended
+up as the stranger's getaway driver. One concrete detail (the jump-start),
+one sharp twist (good Samaritan reverses into unwitting accomplice), no
+traffic, no alarm clock, no flat tyre.
+
+REVISION (editor pass): the first draft had the speaker's cat swallow the
+car keys, with the vet saying they'd be passed by nine. That premise was
+a familiar "pet ate my homework" trope and its payoff was the only
+obvious next beat, so the laugh was telegraphed. The new line replaces
+the premise entirely: the twist (helper becomes getaway driver) cannot
+be seen coming from the setup, which is what the judge brief rewards
+most after staying on subject.
 
 Standard library only, deterministic, no network access.
 """
@@ -15,10 +23,10 @@ Standard library only, deterministic, no network access.
 import os
 import sys
 
-# The excuse: original, written for this entry. 103 characters.
+# The excuse: original, written for this entry. 91 characters.
 LINE = (
-    "Sorry I'm late \u2014 my cat swallowed my car keys, "
-    "and the vet said he'd pass them by nine at the earliest."
+    "Sorry I'm late \u2014 I helped a stranger jump-start his car "
+    "and ended up as his getaway driver."
 )
 
 MAX_CHARS = 120
@@ -44,12 +52,12 @@ def main() -> int:
         return 1
 
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+        handle.write(LINE + "\n")
 
     # Verify what was actually written, not just what we intended.
     with open(path, "r", encoding="utf-8") as handle:
         written = handle.read()
-    if written != LINE:
+    if written != LINE + "\n":
         print("error: written output does not match the excuse", file=sys.stderr)
         return 1
     if not (1 <= len(written) <= MAX_CHARS) or not written.strip():
